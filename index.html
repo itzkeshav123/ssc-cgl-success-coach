@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b73">
+<title>SSC CGL Success Coach</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#173b73;--blue:#2864b4;--bg:#f3f6fb;--card:#fff;--ink:#17243a;--muted:#65738a;--green:#16834b;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#173b73,#2864b4);color:white;padding:22px 18px 25px;border-radius:0 0 22px 22px}
+header h1{font-size:24px;margin:0 0 5px}header p{margin:0;color:#dce8fb}
+main{max-width:760px;margin:auto;padding:14px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:4px 0 14px}
+.tabs button{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 14px;font-weight:650;color:var(--ink);white-space:nowrap}
+.tabs button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #18345a0a}
+h2{font-size:19px;margin:3px 0 10px}h3{font-size:16px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{background:#f7f9fd;border-radius:12px;padding:12px}.stat strong{display:block;font-size:22px;color:var(--navy)}
+.task{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task input{width:19px;height:19px;margin-top:2px;accent-color:var(--green)}
+.task label{flex:1}.task.done label{text-decoration:line-through;color:var(--muted)}
+.progress{height:9px;background:#e8edf5;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}
+button.primary{background:var(--blue);color:white;border:0;border-radius:11px;padding:11px 14px;font-weight:700}
+button.secondary{background:#eef3fb;color:var(--navy);border:1px solid #d7e2f2;border-radius:11px;padding:10px 13px;font-weight:650}
+select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit}
+.option{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:11px;padding:12px;margin:8px 0;font:inherit}
+.option.selected{border-color:var(--blue);background:#eff5ff}
+.feedback{padding:11px;border-radius:10px;background:#eef8f1;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.hidden{display:none!important}
+@media(min-width:600px){main{padding:20px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 SSC CGL Success Coach</h1>
+  <p>Your free 180-day preparation companion</p>
+</header>
+<main>
+  <div class="tabs" role="tablist">
+    <button class="active" data-tab="today">Today</button>
+    <button data-tab="syllabus">Syllabus</button>
+    <button data-tab="practice">Practice</button>
+    <button data-tab="progress">Progress</button>
+  </div>
+
+  <section id="today">
+    <div class="card">
+      <h2>Today's 2-hour mission</h2>
+      <p class="muted">Priority: Maths and English. Tick each task when finished.</p>
+      <div class="grid">
+        <div class="stat"><strong>40 min</strong><span>Maths</span></div>
+        <div class="stat"><strong>30 min</strong><span>English</span></div>
+        <div class="stat"><strong>20 min</strong><span>Reasoning</span></div>
+        <div class="stat"><strong>20 min</strong><span>General Awareness</span></div>
+      </div>
+      <div class="stat" style="margin-top:9px"><strong>10 min</strong><span>Computer / typing practice</span></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+        <h3>Daily checklist</h3><b id="taskCount">0/5 complete</b>
+      </div>
+      <div class="progress"><span id="taskBar"></span></div>
+      <div id="taskList"></div>
+      <button class="secondary" id="resetTasks">Reset today's checklist</button>
+    </div>
+    <div class="card">
+      <h3>Today's lesson</h3>
+      <p><b>Maths: Percentage</b></p>
+      <p>Percentage means “out of 100”. To find 20% of 500:</p>
+      <p><b>(20 ÷ 100) × 500 = 100</b></p>
+      <p class="muted">Learn the idea, study two solved examples, then try the practice tab.</p>
+    </div>
+  </section>
+
+  <section id="syllabus" class="hidden">
+    <div class="card">
+      <h2>Six-month syllabus roadmap</h2>
+      <p class="muted">Select a month to see your planned topics. Mark each month complete as you finish it.</p>
+      <select id="monthSelect"></select>
+      <div id="monthTopics" style="margin-top:13px"></div>
+      <div class="task"><input type="checkbox" id="monthDone"><label for="monthDone">I have completed this month's syllabus and revision</label></div>
+    </div>
+    <div class="card">
+      <h3>Important exam note</h3>
+      <p>Use the latest SSC CGL notification for the official syllabus, exam pattern, typing requirements and dates. This roadmap is a study guide, not an official SSC document.</p>
+      <a href="https://ssc.gov.in/" target="_blank" rel="noopener">Open official SSC website ↗</a>
+    </div>
+  </section>
+
+  <section id="practice" class="hidden">
+    <div class="card">
+      <h2>Daily practice quiz</h2>
+      <p class="muted">Choose an answer, then check it. Your correct answers are counted on this device.</p>
+      <div id="questionBox"></div>
+      <button class="primary" id="checkAnswer">Check answer</button>
+      <button class="secondary" id="nextQuestion">Next question</button>
+      <div id="quizFeedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="progress" class="hidden">
+    <div class="card">
+      <h2>Your preparation progress</h2>
+      <div class="grid">
+        <div class="stat"><strong id="quizScore">0</strong><span>Correct quiz answers</span></div>
+        <div class="stat"><strong id="monthsScore">0/6</strong><span>Months completed</span></div>
+        <div class="stat"><strong id="daysScore">0</strong><span>Study checklists completed</span></div>
+        <div class="stat"><strong>180</strong><span>Day mission</span></div>
+      </div>
+      <p class="muted" style="margin-top:14px">Progress is stored locally in this browser on this phone. Clearing browser data may erase it.</p>
+      <button class="secondary" id="clearProgress">Clear all saved progress</button>
+    </div>
+  </section>
+  <footer>Made for your SSC CGL preparation • Free study companion</footer>
+</main>
+<script>
+const months = [
+["Month 1 – Foundation",["Maths: Number system, simplification, fractions, decimals, percentage, ratio, average","English: Parts of speech, noun, pronoun, verb, articles, basic sentence structure","Reasoning: Analogy, classification, number/alphabet series, coding-decoding","GA: Ancient and medieval history, basic polity, geography, general science"]],
+["Month 2 – Arithmetic",["Maths: Profit and loss, discount, SI/CI, partnership, mixture, time and work","English: Tenses, subject-verb agreement, prepositions, conjunctions, error spotting","Reasoning: Syllogism, Venn diagrams, order and ranking, mathematical operations","GA: Modern history, Indian geography, Constitution, biology"]],
+["Month 3 – Build application",["Maths: Time-speed-distance, trains, boats, algebra, geometry basics","English: Sentence improvement, active/passive voice, cloze test, comprehension","Reasoning: Non-verbal reasoning, paper folding/cutting, mirror and water images","GA: Polity, economy basics, physics and chemistry"]],
+["Month 4 – Advanced topics",["Maths: Geometry, 2D/3D mensuration, trigonometry, heights and distances","English: Direct/indirect speech, para jumbles, fill in the blanks, grammar revision","Reasoning: Figure series, embedded figures, space visualization, mixed PYQs","GA: Economy, science revision, static GK"]],
+["Month 5 – Practice and coverage",["Maths: Data interpretation, statistics, mixed arithmetic and advanced PYQs","English: Vocabulary, synonyms, antonyms, idioms, one-word substitution, reading","Reasoning: Full topic-wise PYQs and timed sets","GA: Current affairs, static GK, history/geography/polity/science revision"]],
+["Month 6 – Revision and tests",["Maths: Full revision, timed sets, formula practice and error correction","English: Grammar revision, vocabulary revision, comprehension and timed tests","Reasoning: Full revision and mock sections","GA: Full revision and current affairs recap","Tier-II Paper-I: Computer knowledge and DEST/typing practice; practise as required by the latest notification","All subjects: Full mocks, analysis and revision of weak areas"]]
+];
+const tasks=[["Maths: concept + 10–15 questions","40 min"],["English: grammar + vocabulary/practice","30 min"],["Reasoning: one topic practice","20 min"],["General Awareness: one short topic","20 min"],["Computer / typing practice","10 min"]];
+const questions=[
+{q:"What is 15% of 200?",opts:["20","25","30","35"],a:2,ex:"15% of 200 = (15 ÷ 100) × 200 = 30."},
+{q:"Choose the correct sentence.",opts:["She go to school.","She goes to school.","She going to school.","She gone to school."],a:1,ex:"With 'she' in the simple present, use 'goes'."},
+{q:"Find the next number: 2, 4, 8, 16, __",opts:["20","24","30","32"],a:3,ex:"Each number is multiplied by 2. The next number is 32."},
+{q:"The Constitution of India came into effect on:",opts:["15 August 1947","26 January 1950","26 November 1949","2 October 1950"],a:1,ex:"The Constitution came into effect on 26 January 1950."},
+{q:"What is 25% of 640?",opts:["120","140","160","180"],a:2,ex:"25% is one-fourth. 640 ÷ 4 = 160."}
+];
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let state={tasks:get("tasks",{}),months:get("months",{}),correct:get("correct",0),days:get("days",0)};
+let qi=0, selected=null, answered=false;
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function renderTasks(){
+ const key=todayKey(), done=state.tasks[key]||[];
+ $("taskList").innerHTML=tasks.map((t,i)=>`<div class="task ${done.includes(i)?"done":""}"><input type="checkbox" id="t${i}" ${done.includes(i)?"checked":""}><label for="t${i}"><b>${t[0]}</b><div class="muted">${t[1]}</div></label></div>`).join("");
+ tasks.forEach((_,i)=>$("t"+i).addEventListener("change",e=>{
+  let a=state.tasks[key]||[]; if(e.target.checked&&!a.includes(i))a.push(i);else a=a.filter(x=>x!==i);
+  state.tasks[key]=a;set("tasks",state.tasks);renderTasks();renderProgress();
+ }));
+ $("taskCount").textContent=`${done.length}/5 complete`; $("taskBar").style.width=(done.length*20)+"%";
+}
+function renderMonths(){
+ $("monthSelect").innerHTML=months.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join("");
+ $("monthSelect").addEventListener("change",renderMonth);
+ renderMonth();
+}
+function renderMonth(){
+ let i=+$("monthSelect").value, m=months[i];
+ $("monthTopics").innerHTML="<h3>"+m[0]+"</h3><ul>"+m[1].map(x=>"<li style='margin:9px 0'>"+x+"</li>").join("")+"</ul>";
+ $("monthDone").checked=!!state.months[i];
+ $("monthDone").onchange=e=>{state.months[i]=e.target.checked;set("months",state.months);renderProgress()};
+}
+function renderQuestion(){
+ let q=questions[qi];selected=null;answered=false;$("quizFeedback").innerHTML="";
+ $("questionBox").innerHTML=`<h3>Question ${qi+1} of ${questions.length}</h3><p><b>${q.q}</b></p>`+q.opts.map((o,i)=>`<button class="option" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("");
+ document.querySelectorAll(".option").forEach(b=>b.onclick=()=>{if(answered)return;selected=+b.dataset.i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")});
+}
+$("checkAnswer").onclick=()=>{
+ if(selected===null){$("quizFeedback").textContent="Please select an answer first.";return}
+ if(answered)return;answered=true;let q=questions[qi],ok=selected===q.a;
+ if(ok){state.correct++;set("correct",state.correct)}
+ $("quizFeedback").innerHTML=`<div class="feedback"><b>${ok?"Correct! Well done.":"Not quite. Keep learning."}</b><br>${q.ex}</div>`;
+ renderProgress();
+};
+$("nextQuestion").onclick=()=>{qi=(qi+1)%questions.length;renderQuestion()};
+function renderProgress(){
+ $("quizScore").textContent=state.correct;
+ $("monthsScore").textContent=Object.values(state.months).filter(Boolean).length+"/6";
+ $("daysScore").textContent=Object.values(state.tasks).filter(a=>a.length===5).length;
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));
+ ["today","syllabus","practice","progress"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));
+ if(b.dataset.tab==="progress")renderProgress();
+});
+$("resetTasks").onclick=()=>{state.tasks[todayKey()]=[];set("tasks",state.tasks);renderTasks();renderProgress()};
+$("clearProgress").onclick=()=>{if(confirm("Delete all saved study progress on this device?")){localStorage.clear();state={tasks:{},months:{},correct:0,days:0};renderTasks();renderMonths();renderProgress()}};
+renderTasks();renderMonths();renderQuestion();renderProgress();
+if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
+</script>
+</body></html>

@@ -1,0 +1,17 @@
+{
+  "name": "SSC CGL Success Coach",
+  "short_name": "SSC Coach",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#173b73",
+  "description": "A free six-month SSC CGL study companion",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
